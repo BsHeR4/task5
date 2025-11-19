@@ -1,0 +1,40 @@
+.form {
+    background-color: #FFF;
+    min-width: 476px !important;
+    padding: 42px 30px;
+    border-radius: 20px;
+    box-shadow: 2px 5px 10px 0px #0000001A;
+
+    h1 {
+        padding-top: 43px;
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #6C6C6C;
+    }
+
+    .inputGroup {
+
+        padding-bottom: 20px;
+
+        input {
+            border-radius: 4px;
+            padding: 15px;
+
+            &::placeholder {
+                font-size: 12px;
+                color: #CDCDCD;
+            }
+        }
+    }
+
+    .button {
+        padding: 14px 0;
+        margin-top: 10px;
+        background-color: #FEAF00;
+        border-color: #FEAF00;
+        border-radius: 4px;
+    }
+}
