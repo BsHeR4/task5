@@ -21,19 +21,19 @@ const routes = createBrowserRouter([
       }
     ]
   },
-  // {
-  //   path: '/dashboard',
-  //   element: <Root />,
-  //   children: [
-  //     {
-  //       path: "",
-  //       element: <ListLocations />,
-  //       children: [
+  {
+    path: '/dashboard',
+    element: <Root />,
+    children: [
+      {
+        path: "",
+        element: <ListLocations />,
+        children: [
 
-  //       ]
-  //     }
-  //   ]
-  // }
+        ]
+      }
+    ]
+  }
 ])
 
 

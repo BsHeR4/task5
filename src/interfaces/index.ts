@@ -1,17 +1,43 @@
 export interface InputInterface {
     type: string
-    placeholder: string
+    placeholder?: string
     name: string
-    label: string
-    width?: 'full' | 'half'
+    label?: string
+    width?: 6 | 12
 }
 
 
-export interface FormPropsInterface {
+export interface FormPropsInterface<T> {
     img: string
     title: string
     description: string
     submitText: string
     children?: React.ReactNode
-    inputs: Array<InputInterface>
+    inputs: Array<InputRow>
+    dataHandle: (data: T) => void
+}
+
+export interface SignInInterface {
+    email: string
+    password: string
+}
+
+export interface SignUpInterface {
+    first_name: string
+    last_name: string
+    user_name: string
+    email: string
+    password: string
+    password_confirmation: string
+    file: File
+}
+
+export interface InputRow {
+    fields: InputInterface[]
+}
+
+export interface UploadBoxProps {
+    label?: string
+    name: string
+    onFileSelect: (file: File | null) => void
 }
