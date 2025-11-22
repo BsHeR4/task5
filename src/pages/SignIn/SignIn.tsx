@@ -20,7 +20,7 @@ const SignIn = () => {
       )
         .then((re) => {
           localStorage.setItem("token", re.data.token)
-          navigate("/dashboard")
+          navigate("/dashboard/products")
         })
         .catch((re) => { console.log(re) })
     }

@@ -41,3 +41,11 @@ export interface UploadBoxProps {
     name: string
     onFileSelect: (file: File | null) => void
 }
+
+export interface IconButtonInterface {
+    link: string
+    img: string
+    title: string
+    reversed?: boolean
+    onClick?: () => void
+}

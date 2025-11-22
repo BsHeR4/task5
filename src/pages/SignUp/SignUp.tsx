@@ -1,4 +1,4 @@
-import { data, NavLink } from "react-router-dom"
+import { data, NavLink, useNavigate } from "react-router-dom"
 import Form from "../../components/Form/Form"
 import type { InputInterface, InputRow, SignUpInterface } from "../../interfaces"
 import styles from './SignUp.module.css'
@@ -6,6 +6,8 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 
 const SignUp = () => {
+
+  const navigate = useNavigate();
 
   const [data, setData] = useState({
     first_name: "",
@@ -24,7 +26,10 @@ const SignUp = () => {
         headers: { "Content-Type": "multipart/form-data" }
       }
       )
-        .then((re) => { console.log(re) })
+        .then((re) => {
+          localStorage.setItem("token", re.data.token)
+          navigate("/dashboard/products")
+        })
         .catch((re) => { console.log(re) })
     }
   }, [data])
