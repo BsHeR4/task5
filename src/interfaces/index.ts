@@ -3,18 +3,19 @@ export interface InputInterface {
     placeholder?: string
     name: string
     label?: string
-    width?: 6 | 12
+    value?: string
+    width?: number
+    group?: "left" | "right" | "full";
+    tall?: boolean;
 }
 
 
 export interface FormPropsInterface<T> {
-    img: string
-    title: string
-    description: string
     submitText: string
     children?: React.ReactNode
     inputs: Array<InputRow>
     dataHandle: (data: T) => void
+    className?: string
 }
 
 export interface SignInInterface {
@@ -37,9 +38,10 @@ export interface InputRow {
 }
 
 export interface UploadBoxProps {
-    label?: string
     name: string
     onFileSelect: (file: File | null) => void
+    className?: string
+    value?: string
 }
 
 export interface IconButtonInterface {
@@ -48,4 +50,31 @@ export interface IconButtonInterface {
     title: string
     reversed?: boolean
     onClick?: () => void
+}
+
+export interface ItemCardInterface extends ItemInterface {
+
+    defaultImage: string
+}
+
+export interface ItemInterface {
+    id: string
+    name: string
+    price?: string
+    image_url: string
+    created_at?: string
+    updated_at?: string
+}
+
+export interface AddItemInterface {
+    name: string
+    price: string
+    image: File
+}
+
+export interface ItemFormInterface<T> {
+    leftInputs: Array<InputInterface>
+    RightInputs: Array<InputInterface>
+    submitTitle: string
+    dataHandle: (data: T) => void
 }

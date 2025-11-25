@@ -4,7 +4,7 @@ import type { FormPropsInterface, InputInterface } from "../../interfaces"
 import UploadBox from "../UploadBox/UploadBox"
 import type { ChangeEvent, FormEvent } from "react"
 
-const Form = <T,>({ img, title, description, submitText, children, inputs, dataHandle }: FormPropsInterface<T>) => {
+const Form = <T,>({ submitText, children, inputs, dataHandle, className }: FormPropsInterface<T>) => {
     let data: T
 
     const renderInput = (input: InputInterface, index: number) => {
@@ -12,12 +12,14 @@ const Form = <T,>({ img, title, description, submitText, children, inputs, dataH
 
             case 'file':
                 return (
-                    <UploadBox
-                        key={index}
-                        label={input.label}
-                        name={input.name}
-                        onFileSelect={(file) => { data = { ...data, [input.name]: file } }}
-                    />
+                    <>
+                        <BootstrapForm.Label className={styles.label}>{input.label ?? ""}</BootstrapForm.Label>
+                        <UploadBox
+                            key={index}
+                            name={input.name}
+                            onFileSelect={(file) => { data = { ...data, [input.name]: file } }}
+                        />
+                    </>
                 )
 
             default:
@@ -42,35 +44,35 @@ const Form = <T,>({ img, title, description, submitText, children, inputs, dataH
     }
 
     return (
-        <BootstrapForm className={`${styles.form}`} onSubmit={(event) => sendData(event)}>
-            <Container className="d-flex flex-column justify-content-center text-center">
-                <Image src={img} alt="focal-logo" className="mx-auto" />
-                <h1 className="fw-semibold">{title}</h1>
-                <p>{description}</p>
+        <BootstrapForm className={`${styles.form} ${className}`} onSubmit={(event) => sendData(event)}>
+            <Container className="p-0">
+                {
+                    inputs.map((input, index) => (
+                        (
+                            <Row key={index}>
+                                {
+                                    input.fields.map((field, index) => (
+                                        <Col key={index} xs={12} md={field.width ?? 12}>
+                                            {renderInput(field, index)}
+                                        </Col>
+                                    ))
+                                }
+
+                            </Row>
+                        )
+
+                    ))
+                }
+
+                <Row>
+                    <Button className={`w-100 ${styles.button}`} variant="primary" type="submit">
+                        {submitText}
+                    </Button>
+                </Row>
+                <Row>
+                    {children}
+                </Row>
             </Container>
-
-            {
-                inputs.map((input, index) => (
-                    (
-                        <Row key={index}>
-                            {
-                                input.fields.map((field, index) => (
-                                    <Col key={index} xs={12} md={field.width ?? 12}>
-                                        {renderInput(field, index)}
-                                    </Col>
-                                ))
-                            }
-
-                        </Row>
-                    )
-
-                ))
-            }
-
-            <Button className={`w-100 ${styles.button}`} variant="primary" type="submit">
-                {submitText}
-            </Button>
-            {children}
         </BootstrapForm>
     )
 }

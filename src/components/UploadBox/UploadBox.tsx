@@ -1,14 +1,20 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import type { UploadBoxProps } from '../../interfaces'
 import styles from './UploadBox.module.css'
-import { Form } from 'react-bootstrap';
 
 
-const UploadBox = ({ label, name, onFileSelect }: UploadBoxProps) => {
+const UploadBox = ({ name, onFileSelect, className, value }: UploadBoxProps) => {
 
     const inputRef = useRef<HTMLInputElement | null>(null);
 
     const [preview, setPreview] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (value) {
+            setPreview(value);
+        }
+    }, [value]);
+
 
     const handleBoxClick = () => {
         if (inputRef.current) inputRef.current.click();
@@ -26,9 +32,7 @@ const UploadBox = ({ label, name, onFileSelect }: UploadBoxProps) => {
     };
 
     return (
-        <div className={`mb-3 ${styles.fileUpload}`}>
-            <Form.Label>{label}</Form.Label>
-
+        <div className={`mb-0 h-100 ${styles.fileUpload} ${className}`}>
             <div
                 onClick={handleBoxClick}
                 className={`border-2 d-flex justify-content-center align-items-center ${styles.uploadBox}`}

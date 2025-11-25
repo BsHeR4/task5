@@ -1,16 +1,10 @@
-import { Container } from 'react-bootstrap'
 import styles from './IconButton.module.css'
-import { NavLink } from 'react-router-dom'
-import type { IconButtonInterface } from '../../interfaces'
 
-const IconButton = ({ link, img, title, reversed = false, onClick }: IconButtonInterface) => {
+const IconButton = ({ img_url }: { img_url: string }) => {
     return (
-        <NavLink onClick={onClick} className={({ isActive }) => isActive ? `${styles.active} ${styles.iconButton}` : `${styles.iconButton}`} to={link}>
-            <Container className={`d-flex justify-content-between align-items-center p-0 ${reversed && `flex-row-reverse justify-content-center`}`}>
-                <img src={img} alt={title + "_img"} />
-                <p className='m-0'>{title}</p>
-            </Container>
-        </NavLink>
+        <div className={`border border-1 rounded-circle d-flex justify-content-center align-items-center ${styles.iconButton}`}>
+            <img src={img_url} alt="IconButtonImage" />
+        </div>
     )
 }
 

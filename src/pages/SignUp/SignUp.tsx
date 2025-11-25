@@ -4,6 +4,7 @@ import type { InputInterface, InputRow, SignUpInterface } from "../../interfaces
 import styles from './SignUp.module.css'
 import { useEffect, useState } from "react"
 import axios from "axios"
+import AuthCard from "../../components/AuthCard/AuthCard"
 
 const SignUp = () => {
 
@@ -27,7 +28,11 @@ const SignUp = () => {
       }
       )
         .then((re) => {
-          localStorage.setItem("token", re.data.token)
+          localStorage.setItem("token", re.data.data.token)
+          localStorage.setItem("focal-x-user", JSON.stringify({
+            name: `${re.data.data.user.first_name} ${re.data.data.user.last_name}`,
+            avatar: re.data.data.user.profile_image_url
+          }));
           navigate("/dashboard/products")
         })
         .catch((re) => { console.log(re) })
@@ -94,16 +99,20 @@ const SignUp = () => {
 
   return (
     <div>
-      <Form<SignUpInterface>
+      <AuthCard
         img="assets/imgs/Logo.png"
         title="Sign up"
         description="Fill in the following fields to create an account."
-        inputs={inputs}
-        submitText="SIGN UP"
-        dataHandle={setData}
       >
-        <p className={`text-center ${styles.paragraph}`}>Do you have an account? <NavLink to={'/'}>Sign in</NavLink></p>
-      </Form>
+        <Form<SignUpInterface>
+          inputs={inputs}
+          submitText="SIGN UP"
+          dataHandle={setData}
+        >
+          <p className={`text-center ${styles.paragraph}`}>Do you have an account? <NavLink to={'/'}>Sign in</NavLink></p>
+        </Form>
+      </AuthCard>
+
     </div>
   )
 }

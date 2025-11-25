@@ -1,0 +1,10 @@
+.listProducts {
+    padding-top: 24px;
+
+    .button {
+        padding: 13px 24px;
+        margin-top: 43px;
+        background-color: #FEAF00;
+        border-color: #FEAF00;
+    }
+}

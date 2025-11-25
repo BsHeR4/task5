@@ -1,0 +1,15 @@
+.button {
+    padding: 11px 72px;
+    background-color: #FEAF00;
+    border-color: #FEAF00;
+}
+
+.backdrop {
+    background-color: #00000080;
+}
+
+.content {
+    padding: 80px 100px;
+    border-radius: 20px;
+    box-shadow: 2px 5px 10px 0px #0000001A;
+}

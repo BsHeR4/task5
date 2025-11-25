@@ -1,0 +1,12 @@
+.uploadFull {
+    width: 100% !important;
+    height: calc(100% - 30px) !important;
+    max-height: 209px;
+}
+
+.button {
+    padding: 11px 61px;
+    margin-top: 43px;
+    background-color: #FEAF00;
+    border-color: #FEAF00;
+}

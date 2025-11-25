@@ -14,14 +14,20 @@
     }
 
     .profile {
+
+        img {
+            max-width: 128px !important;
+            max-height: 128px !important;
+        }
+
         p {
             padding-top: 20px;
             font-size: 17px;
         }
     }
 
-        .sidebarLinks {
-            padding: 91px 0 0 0;
-            gap: 42px;
-        }
+    .sidebarLinks {
+        padding: 91px 0 0 0;
+        gap: 42px;
+    }
 }
