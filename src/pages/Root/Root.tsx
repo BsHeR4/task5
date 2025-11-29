@@ -16,7 +16,7 @@ const Root = () => {
   return (
     <Container fluid className={styles.container}>
       <Row>
-        <Col xl={3}>
+        <Col sm={3} lg={4} xl={3} md={5}>
           <Sidebar defaultImage="/assets/imgs/defaultUserImage.png" />
         </Col>
         <Col>

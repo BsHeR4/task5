@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import IconButton from "../../components/IconButton/IconButton"
 import type { AddItemInterface, InputInterface } from "../../interfaces"
 import { useEffect, useState } from "react"
@@ -6,6 +6,9 @@ import ItemForm from "../../components/ItemForm/ItemForm"
 import axios from "axios"
 
 const AddItem = () => {
+
+  const navigator = useNavigate()
+
 
   const [data, setData] = useState({
     name: "",
@@ -26,9 +29,9 @@ const AddItem = () => {
       )
         .then((re) => {
           console.log(re)
+          navigator('/dashboard/products')
         })
         .catch((re) => { console.log(re) })
-
   }, [data])
 
   const leftInputs: Array<InputInterface> = [

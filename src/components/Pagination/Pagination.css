@@ -1,0 +1,41 @@
+.pagination .page-item .page-link {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #333;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.pagination .page-item .page-link:hover {
+  background-color: #f0f0f0;
+  border-color: #bbb;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #FEAF00;
+  border-color: #FEAF00;
+  color: white;
+  font-weight: bold;
+}
+
+.pagination .page-item.disabled .page-link {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-radius: 50%;
+}
+
+.break {
+  width: 60px;
+  height: 60px;
+  font-size: 13px;
+  font-weight: 600;
+}

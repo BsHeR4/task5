@@ -38,7 +38,7 @@ const ItemCard = ({ id, name, image_url, defaultImage }: ItemCardInterface) => {
 
     return (
         <>
-            <Container className={`d-flex justify-content-center align-items-center text-center ${styles.itemCard}`}>
+            <Container className={`d-flex justify-content-center align-items-center text-center m-0 ${styles.itemCard}`}>
                 <Link to={`/dashboard/show-item/${id}`}>
                     <img
                         src={imageSrc}

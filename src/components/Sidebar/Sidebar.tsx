@@ -3,10 +3,16 @@ import styles from './Sidebar.module.css'
 import NavItem from '../NavItem/NavItem'
 import axios from 'axios'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Sidebar = ({ defaultImage }: { defaultImage: string }) => {
+
     const userInfo = JSON.parse(localStorage.getItem("focal-x-user") || '{}')
+
     const [imageSrc, setImageSrc] = useState(userInfo.avatar)
+
+    const navigator = useNavigate()
+
     const logout = () => {
         axios.post("https://dashboard-i552.onrender.com/api/logout", null, {
             headers: {
@@ -17,6 +23,7 @@ const Sidebar = ({ defaultImage }: { defaultImage: string }) => {
         ).then(res => {
             localStorage.removeItem('token')
             localStorage.removeItem('focal-x-user')
+            navigator("/")
             console.log(res)
         }).catch(res => {
             console.log(res)

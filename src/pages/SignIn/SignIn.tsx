@@ -5,10 +5,13 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import AuthCard from "../../components/AuthCard/AuthCard"
 import Form from "../../components/Form/Form"
+import { Spinner } from "react-bootstrap"
 
 const SignIn = () => {
 
   const navigate = useNavigate();
+
+  const [loader, setLoader] = useState(false)
 
   const [data, setData] = useState({
     email: "",
@@ -17,6 +20,7 @@ const SignIn = () => {
 
   useEffect(() => {
     if (data.email != "") {
+      setLoader(true)
       axios.post('https://dashboard-i552.onrender.com/api/login', data
       )
         .then((re) => {
@@ -29,6 +33,7 @@ const SignIn = () => {
           navigate("/dashboard/products")
         })
         .catch((re) => { console.log(re) })
+        .finally(() => { setLoader(false) })
     }
   }, [data])
 
@@ -54,6 +59,13 @@ const SignIn = () => {
       ]
     },
   ]
+
+  if (loader)
+    return (
+      <div className="d-flex justify-content-center align-items-center py-5">
+        <Spinner animation="border" variant="light" />
+      </div>
+    )
 
   return (
     <div>

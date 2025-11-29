@@ -13,10 +13,11 @@ const Form = <T,>({ submitText, children, inputs, dataHandle, className }: FormP
             case 'file':
                 return (
                     <>
-                        <BootstrapForm.Label className={styles.label}>{input.label ?? ""}</BootstrapForm.Label>
+                        <BootstrapForm.Label className={`${styles.label}`}>{input.label ?? ""}</BootstrapForm.Label>
                         <UploadBox
                             key={index}
                             name={input.name}
+                            className="h-100"
                             onFileSelect={(file) => { data = { ...data, [input.name]: file } }}
                         />
                     </>

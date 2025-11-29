@@ -8,7 +8,7 @@ const NavItem = ({ link, img, title, reversed = false, onClick }: IconButtonInte
         <NavLink onClick={onClick} className={({ isActive }) => isActive ? `${styles.active} ${styles.iconButton}` : `${styles.iconButton}`} to={link}>
             <Container className={`d-flex justify-content-between align-items-center p-0 ${reversed && `flex-row-reverse justify-content-center`}`}>
                 <img src={img} alt={title + "_img"} />
-                <p className='m-0'>{title}</p>
+                <p className='m-0 ps-2'>{title}</p>
             </Container>
         </NavLink>
     )

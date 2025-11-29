@@ -49,9 +49,9 @@ const ItemForm = <T,>({ leftInputs, RightInputs, submitTitle, dataHandle }: Item
     return (
         <Form onSubmit={(event) => sendData(event)}>
             <Container fluid className="m-0 p-0">
-                <Row className="m-0 d-flex align-items-stretch justify-content-between" >
+                <Row className="m-0 align-items-stretch justify-content-between" >
 
-                    <Col lg={5} className="m-0 p-0 gap-5 d-flex flex-column justify-content-between" style={{ gap: "20px" }}>
+                    <Col lg={5} md={6} className="m-0 p-0 gap-5 d-flex flex-column justify-content-between" style={{ gap: "20px" }}>
 
                         {
                             leftInputs.map((input, index) => {
@@ -59,7 +59,7 @@ const ItemForm = <T,>({ leftInputs, RightInputs, submitTitle, dataHandle }: Item
                             })
                         }
                     </Col>
-                    <Col lg={6} className="m-0 p-0">
+                    <Col lg={6} md={5} className="m-0 p-0">
                         {
                             RightInputs.map((input, index) => {
                                 return renderInput(input, index)

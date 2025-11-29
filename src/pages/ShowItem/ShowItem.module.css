@@ -14,4 +14,9 @@
 
         }
     }
+
+    .img{
+        max-width: 373px;
+        max-height: 373px;
+    }
 }

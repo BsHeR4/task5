@@ -5,10 +5,13 @@ import styles from './SignUp.module.css'
 import { useEffect, useState } from "react"
 import axios from "axios"
 import AuthCard from "../../components/AuthCard/AuthCard"
+import { Spinner } from "react-bootstrap"
 
 const SignUp = () => {
 
   const navigate = useNavigate();
+
+  const [loader, setLoader] = useState(false)
 
   const [data, setData] = useState({
     first_name: "",
@@ -22,6 +25,7 @@ const SignUp = () => {
 
   useEffect(() => {
     if (data.email != "") {
+      setLoader(true)
       axios.post('https://dashboard-i552.onrender.com/api/register',
         { ...data, user_name: data.first_name + "_" + data.last_name }, {
         headers: { "Content-Type": "multipart/form-data" }
@@ -36,6 +40,7 @@ const SignUp = () => {
           navigate("/dashboard/products")
         })
         .catch((re) => { console.log(re) })
+        .finally(() => { setLoader(false) })
     }
   }, [data])
 
@@ -96,6 +101,14 @@ const SignUp = () => {
       ]
     },
   ]
+
+
+  if (loader)
+    return (
+      <div className="d-flex justify-content-center align-items-center py-5">
+        <Spinner animation="border" variant="light" />
+      </div>
+    )
 
   return (
     <div>

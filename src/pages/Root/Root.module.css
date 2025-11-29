@@ -1,4 +1,12 @@
 .container {
     padding-left: 0;
-    padding-right: 109px;
+    padding-right: 50px;
+}
+
+@media screen and (max-width: 993px) {
+
+    .container {
+        padding-left: 0;
+        padding-right: 50px;
+    }
 }

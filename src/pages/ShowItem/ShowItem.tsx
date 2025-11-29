@@ -65,7 +65,7 @@ const ShowItem = ({ defaultImage }: { defaultImage: string }) => {
         </Row>
         <Row className="justify-content-center">
           <Col className="d-flex justify-content-center p-0 pt-5">
-            <Image src={imageSrc} onError={handleError} />
+            <Image className={styles.img} src={imageSrc} onError={handleError} />
           </Col>
         </Row>
         <Row className="pt-5">

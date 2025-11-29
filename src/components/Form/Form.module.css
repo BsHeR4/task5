@@ -2,11 +2,11 @@
 
     .inputGroup {
 
-        padding-bottom: 20px;
+        padding-bottom:10px;
 
         input {
             border-radius: 4px;
-            padding: 15px;
+            padding: 10px;
 
             &::placeholder {
                 font-size: 12px;
@@ -29,4 +29,3 @@
     display: block;
     height: 1.15rem;
 }
-
